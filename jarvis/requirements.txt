@@ -1,0 +1,10 @@
+openai
+faster-whisper
+kokoro-onnx
+openwakeword
+webrtcvad-wheels
+sounddevice
+numpy
+python-dotenv
+onnxruntime
+flask

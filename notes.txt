@@ -1,0 +1,4 @@
+- extend paper
+- make alfred
+- make better diagrams 
+- AakashGanga is the word

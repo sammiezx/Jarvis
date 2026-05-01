@@ -1,0 +1,67 @@
+# ── secrets ────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.egg-info/
+
+# ── Virtualenvs ────────────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Node / Vite ────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# ── Editor / OS ────────────────────────────────────────────────
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Jarvis runtime artefacts ──────────────────────────────────
+# ~750MB of Whisper + Kokoro weights, downloaded on first run
+jarvis/models/
+# session logs may contain transcripts
+jarvis/logs/
+*.log
+
+# ── qft-tool runtime artefacts ────────────────────────────────
+features/qft-tool/.pid_*
+features/qft-tool/library/
+features/qft-tool/server/__pycache__/
+
+# ── LaTeX intermediates (paper.pdf is kept; build files aren't)
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+
+# ── Third-party PDFs that may be copyrighted ──────────────────
+features/hawking-study/hawking-1975-particle-creation-by-black-holes-original.pdf
+features/qft-tool/projects/hwking/papers/
+features/hawking-study/01-parallel-transport-of-na-vector-horizon-to-past-null-infinity/output/

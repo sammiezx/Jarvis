@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS — Kruskal Simulation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="kruskal.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="bg-scanline"></div>
+
+    <header class="hud-header">
+        <div class="hud-status">
+            <span class="status-dot"></span>
+            <span class="status-text">SIMULATION READY</span>
+        </div>
+        <div class="header-center">
+            <h1 class="logo">J&nbsp;A&nbsp;R&nbsp;V&nbsp;I&nbsp;S</h1>
+            <nav class="hud-nav">
+                <a href="/" class="nav-link">Chat</a>
+                <a href="/kruskal" class="nav-link active">Kruskal Sim</a>
+            </nav>
+        </div>
+        <div class="hud-meta">
+            <span class="meta-label">SCHWARZSCHILD · KRUSKAL</span>
+            <span class="meta-time" id="clock">--:--:--</span>
+        </div>
+    </header>
+
+    <main class="kruskal-layout">
+        <section class="canvas-area">
+            <div class="canvas-frame">
+                <canvas id="kruskal" width="780" height="780"></canvas>
+                <div class="overlay-legend">
+                    <div class="legend-item"><span class="swatch swatch-cyan"></span><span>Region I (exterior)</span></div>
+                    <div class="legend-item"><span class="swatch swatch-orange"></span><span>Region II (interior)</span></div>
+                    <div class="legend-item"><span class="swatch swatch-line-cyan"></span><span>Horizons (U=0, V=0)</span></div>
+                    <div class="legend-item"><span class="swatch swatch-line-red"></span><span>Singularity (UV=1)</span></div>
+                    <div class="legend-item"><span class="swatch swatch-mode-v"></span><span>g(V) past-infinity mode</span></div>
+                    <div class="legend-item"><span class="swatch swatch-mode-u"></span><span>h(U) interior mode</span></div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="controls-panel">
+            <div class="panel-title">
+                <span class="title-bracket">[</span>
+                CONTROLS
+                <span class="title-bracket">]</span>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Frequency&nbsp;<span class="symbol">ω'</span>
+                    <span class="control-value" id="omega-prime-val">5.00</span>
+                </label>
+                <input type="range" id="omega-prime" min="0.5" max="20" step="0.1" value="5">
+                <small class="hint">Frequency of past-infinity mode g(V).</small>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Surface gravity&nbsp;<span class="symbol">κ</span>
+                    <span class="control-value" id="kappa-val">1.00</span>
+                </label>
+                <input type="range" id="kappa" min="0.1" max="5" step="0.05" value="1">
+                <small class="hint">κ = 1/(4M) for Schwarzschild.</small>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Detector&nbsp;ω&nbsp;(interior)
+                    <span class="control-value" id="omega-val">5.00</span>
+                </label>
+                <input type="range" id="omega" min="0.5" max="20" step="0.1" value="5">
+                <small class="hint">Frequency of interior mode h<sub>ω</sub>(U).</small>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">
+                    Animation speed
+                    <span class="control-value" id="speed-val">1.0×</span>
+                </label>
+                <input type="range" id="speed" min="0" max="3" step="0.05" value="1">
+            </div>
+
+            <div class="button-row">
+                <button id="play-pause" class="action-btn">⏸ Pause</button>
+                <button id="reset" class="ghost-btn-wide">↻ Reset</button>
+            </div>
+
+            <div class="readout">
+                <div class="readout-row">
+                    <span class="readout-label">Mode position</span>
+                    <span class="readout-value" id="mode-pos">V = -∞ → +∞</span>
+                </div>
+                <div class="readout-row">
+                    <span class="readout-label">Mapped U(V)</span>
+                    <span class="readout-value" id="mapped-u">U = 1/V</span>
+                </div>
+                <div class="readout-row highlight">
+                    <span class="readout-label">|β<sub>ωω'</sub>|²</span>
+                    <span class="readout-value" id="beta-sq">—</span>
+                </div>
+                <div class="readout-row highlight">
+                    <span class="readout-label">⟨T<sub>UU</sub>⟩ ~ 1/U²</span>
+                    <span class="readout-value" id="t-uu">—</span>
+                </div>
+            </div>
+
+            <div class="formula-box">
+                <div class="formula-title">Bogoliubov coefficient</div>
+                <div class="formula">
+                    |β<sub>ωω'</sub>|² = (ω' / ωκ) · 1 / sinh(πω'/κ)
+                </div>
+                <div class="formula-title">Mode mapping (V → 1/U)</div>
+                <div class="formula">
+                    g(1/U) = U<sup>iω'/κ</sup>
+                </div>
+                <div class="formula-title">Stress-energy near singularity</div>
+                <div class="formula">
+                    ⟨T<sub>UU</sub>⟩ ~ 1/U²
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <div class="arc-reactor">
+        <div class="arc-ring"></div>
+        <div class="arc-ring inner"></div>
+        <div class="arc-core"></div>
+    </div>
+
+    <script src="kruskal.js"></script>
+</body>
+</html>
